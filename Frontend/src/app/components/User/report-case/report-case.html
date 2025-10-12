@@ -28,16 +28,16 @@
       </select>
     </div>
 
-    <!-- Image URL -->
     <div class="form-group">
-      <label for="imageUrl">Photo URL</label>
-      <input type="text" id="imageUrl" placeholder="http://example.com/image.jpg" formControlName="imageUrl">
+      <label>Upload Photo</label>
+      <app-image-uploader (imageSelected)="onImageUploaded($event)"></app-image-uploader>
     </div>
 
     <!-- Location -->
+    <!-- Map Selector -->
     <div class="form-group">
-      <label for="location">Location</label>
-      <textarea id="location" rows="3" placeholder="Describe the location..." formControlName="location"></textarea>
+      <label>Pinpoint Location</label>
+      <app-map-selector (locationSelected)="onLocationSelected($event)"></app-map-selector>
     </div>
 
     <!-- Display dynamic success or error messages -->

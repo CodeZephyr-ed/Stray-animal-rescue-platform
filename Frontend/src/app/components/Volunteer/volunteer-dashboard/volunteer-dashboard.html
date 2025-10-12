@@ -22,7 +22,7 @@
     <div *ngIf="activeCases.length > 0; else noActiveCases">
       <div class="case-card active" *ngFor="let case of activeCases">
         <h3>{{ case.animal }} - {{ case.caseType }}</h3>
-        <p><strong>Location:</strong> {{ case.location }}</p>
+        <p><strong>Location:</strong> {{ case.address || (case.location.coordinates[1] | number:'1.4-4') + ', ' + (case.location.coordinates[0] | number:'1.4-4') }}</p>
         <p><strong>Reported:</strong> {{ case.createdAt | date: 'short' }}</p>
         <button class="resolve-btn" (click)="onResolve(case._id)">Mark as Resolved</button>
       </div>
@@ -36,7 +36,7 @@
     <div *ngIf="availableCases.length > 0; else noAvailableCases">
       <div class="case-card available" *ngFor="let case of availableCases">
         <h3>{{ case.animal }} - {{ case.caseType }}</h3>
-        <p><strong>Location:</strong> {{ case.location }}</p>
+        <p><strong>Location:</strong> {{ case.address || (case.location.coordinates[1] | number:'1.4-4') + ', ' + (case.location.coordinates[0] | number:'1.4-4') }}</p>
         <p><strong>Reported:</strong> {{ case.createdAt | date: 'short' }}</p>
         <div class="actions">
           <button class="accept-btn" (click)="onAccept(case._id)">Accept</button>

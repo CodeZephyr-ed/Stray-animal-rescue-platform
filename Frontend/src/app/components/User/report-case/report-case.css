@@ -1,0 +1,84 @@
+/* Main container for the entire page */
+.report-case-container {
+    max-width: 800px; /* Constrain the width for better readability */
+    margin: 0 auto; /* Center the container on the page */
+    color: #e0e0e0;
+}
+
+.report-case-container h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.report-case-container p {
+    color: #a0a0a0;
+    margin-bottom: 2.5rem;
+}
+
+/* Styling for the form itself */
+.report-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* Creates space between each form group */
+}
+
+/* A wrapper for each label and its input/component */
+.form-group {
+    width: 100%;
+}
+
+.form-group label {
+    display: block; /* Make the label take its own line */
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    color: #c0c0c0;
+}
+
+/* Style the dropdowns to match the dark theme */
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #2a324b;
+    border: 1px solid #4a557e;
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+/* The main submit button */
+.report-form button[type="submit"] {
+    padding: 15px;
+    background: linear-gradient(90deg, #3f8ff0, #5a67d8);
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    margin-top: 1rem;
+}
+
+.report-form button[type="submit"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Styling for success and error messages */
+.message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.message.success {
+    background-color: #28a74520;
+    color: #28a745;
+}
+
+.message.error {
+    background-color: #dc354520;
+    color: #dc3545;
+}

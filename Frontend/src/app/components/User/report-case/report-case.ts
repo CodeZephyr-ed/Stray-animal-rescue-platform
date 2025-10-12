@@ -3,13 +3,17 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CaseService } from '../../../services/case.service';
+import { ImageUploaderComponent } from '../../shared/image-uploader/image-uploader'; 
+import { MapSelectorComponent } from '../../shared/map-selector/map-selector';
 
 @Component({
   selector: 'app-report-case',
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MapSelectorComponent,
+    ImageUploaderComponent
   ],
   templateUrl: './report-case.html',
   styleUrls: ['./report-case.css']
@@ -22,17 +26,28 @@ export class ReportCaseComponent {
   // THE FIX: Add the isSubmitting property here.
   isSubmitting = false;
 
-  constructor(
-    private fb: FormBuilder,
-    private caseService: CaseService,
-    private router: Router
-  ) {
+  constructor(private fb: FormBuilder, private caseService: CaseService, private router: Router) {
     this.reportForm = this.fb.group({
       caseType: ['', Validators.required],
       animal: ['', Validators.required],
-      imageUrl: ['', Validators.required],
-      location: ['', Validators.required]
+      // 3. Update the form model for the new data
+      imageBase64: ['', Validators.required],
+      location: this.fb.group({
+        coordinates: [null, Validators.required]
+      }),
+      address: [''] // Optional address field
     });
+  }
+
+  // 4. Create handlers to update the form when the child components emit data
+  onImageUploaded(base64: string): void {
+    this.reportForm.patchValue({ imageBase64: base64 });
+  }
+
+  onLocationSelected({ lat, lng }: { lat: number, lng: number }): void {
+    this.reportForm.patchValue({ location: { coordinates: [lng, lat] } });
+    // In a real app, you would use a geocoding service here to get the address string from lat/lng
+    this.reportForm.patchValue({ address: `Coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}` });
   }
 
   onSubmit(): void {
