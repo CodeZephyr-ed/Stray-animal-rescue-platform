@@ -1,0 +1,10 @@
+.layout-container { display: flex; min-height: 100vh; }
+.sidebar { width: 250px; background-color: #1c233a; color: #e0e0e0; display: flex; flex-direction: column; }
+.logo { font-size: 1.5rem; font-weight: 700; padding: 1.5rem; text-align: center; }
+.menu { flex-grow: 1; }
+.menu a { display: block; padding: 1rem 1.5rem; color: #a0a0a0; text-decoration: none; transition: background-color 0.3s, color 0.3s; }
+.menu a:hover, .menu a.active { background-color: #2a324b; color: #ffffff; }
+.menu a i { margin-right: 10px; }
+.logout-section { padding: 1.5rem; }
+.logout-section button { background: #3f8ff0; color: white; border: none; padding: 10px 15px; width: 100%; border-radius: 8px; cursor: pointer; }
+.main-content { flex-grow: 1; padding: 2rem; background-color: #121829; }

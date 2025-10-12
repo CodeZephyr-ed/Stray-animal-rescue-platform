@@ -1,0 +1,31 @@
+<div class="dashboard-container">
+  <h1>Your Dashboard</h1>
+  
+  <!-- Stat Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h2>{{ totalCases }}</h2>
+      <p>Total Cases Reported</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{ ongoingCases }}</h2>
+      <p>Ongoing Cases</p>
+    </div>
+  </div>
+
+  <!-- Status of Latest Ongoing Case -->
+  <div class="ongoing-case-status">
+    <h2>Latest Case Status</h2>
+    <div *ngIf="latestOngoingCase; else noOngoingCases">
+      <div class="case-details">
+        <p><strong>Animal:</strong> {{ latestOngoingCase.animal }}</p>
+        <p><strong>Type:</strong> {{ latestOngoingCase.caseType }}</p>
+        <p><strong>Reported On:</strong> {{ latestOngoingCase.createdAt | date: 'medium' }}</p>
+        <p><strong>Current Status:</strong> <span class="status-badge">{{ latestOngoingCase.status }}</span></p>
+      </div>
+    </div>
+    <ng-template #noOngoingCases>
+      <p>You have no active ongoing cases.</p>
+    </ng-template>
+  </div>
+</div>

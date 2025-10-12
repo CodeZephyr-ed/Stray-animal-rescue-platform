@@ -1,0 +1,50 @@
+<div class="dashboard-container">
+  <h1>Volunteer Dashboard</h1>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h2>{{ resolvedCasesCount }}</h2>
+      <p>Resolved Cases</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{ activeCases.length }}</h2>
+      <p>My Active Cases</p>
+    </div>
+  </div>
+
+  <!-- Error Message Display -->
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <!-- My Active Cases -->
+  <div class="case-section">
+    <h2>My Active Cases</h2>
+    <div *ngIf="activeCases.length > 0; else noActiveCases">
+      <div class="case-card active" *ngFor="let case of activeCases">
+        <h3>{{ case.animal }} - {{ case.caseType }}</h3>
+        <p><strong>Location:</strong> {{ case.location }}</p>
+        <p><strong>Reported:</strong> {{ case.createdAt | date: 'short' }}</p>
+        <button class="resolve-btn" (click)="onResolve(case._id)">Mark as Resolved</button>
+      </div>
+    </div>
+    <ng-template #noActiveCases><p>You have no active cases assigned.</p></ng-template>
+  </div>
+  
+  <!-- Available Cases to Accept -->
+  <div class="case-section">
+    <h2>Available Cases</h2>
+    <div *ngIf="availableCases.length > 0; else noAvailableCases">
+      <div class="case-card available" *ngFor="let case of availableCases">
+        <h3>{{ case.animal }} - {{ case.caseType }}</h3>
+        <p><strong>Location:</strong> {{ case.location }}</p>
+        <p><strong>Reported:</strong> {{ case.createdAt | date: 'short' }}</p>
+        <div class="actions">
+          <button class="accept-btn" (click)="onAccept(case._id)">Accept</button>
+          <!-- Decline would likely just hide it from the UI for this session -->
+          <button class="decline-btn">Decline</button>
+        </div>
+      </div>
+    </div>
+    <ng-template #noAvailableCases><p>No new cases are available right now. Check back soon!</p></ng-template>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div class="history-container">
+  <h1>Your Case History</h1>
+  <p>Here are the details of your resolved cases.</p>
+
+  <div *ngIf="resolvedCases.length > 0; else noHistory">
+    <div class="case-card" *ngFor="let case of resolvedCases">
+      <h3>{{ case.animal }} - {{ case.caseType }}</h3>
+      <p><strong>Reported:</strong> {{ case.createdAt | date: 'fullDate' }}</p>
+      <p><strong>Resolved:</strong> {{ (case.resolvedAt || case.updatedAt) | date: 'fullDate' }}</p>
+      <p><strong>Location:</strong> {{ case.location }}</p>
+      <!-- Add proof of secure later -->
+    </div>
+  </div>
+  <ng-template #noHistory>
+    <p>You have no resolved cases in your history yet.</p>
+  </ng-template>
+</div>
