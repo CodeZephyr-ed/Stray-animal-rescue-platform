@@ -14,7 +14,6 @@ export class MapSelectorComponent implements AfterViewInit {
   // Use a custom icon for the marker
   private customIcon = L.icon({
     iconUrl: 'marker-icon.png', // Make sure you have a marker icon in your assets
-    shadowUrl: 'marker-shadow.png',
     iconSize: [25, 41],
     iconAnchor: [12, 41],
     popupAnchor: [1, -34],

@@ -1,0 +1,197 @@
+:host {
+  font-family: 'Poppins', sans-serif;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: #e0e0e0;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+/* Card base style for all elements */
+.card {
+  background-color: #1c233a;
+  border: 1px solid #2a324b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Map & Stats */
+.map-container {
+  margin-bottom: 2rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat-card {
+  text-align: center;
+}
+.stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #5a67d8;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 1rem;
+  color: #a0a0a0;
+  margin-top: 0.5rem;
+}
+
+/* Case Lists */
+.case-section {
+  margin-bottom: 2rem;
+}
+
+.case-card {
+  margin-bottom: 1rem;
+}
+.case-card h3 {
+  margin: 0 0 0.75rem 0;
+}
+.case-card .case-type {
+  color: #3f8ff0;
+  font-weight: 500;
+}
+.case-card p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: #c0c0c0;
+}
+
+.empty-state {
+  text-align: center;
+  color: #a0a0a0;
+  font-style: italic;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-resolve {
+  background-color: #28a745;
+  color: white;
+  margin-top: 1rem;
+}
+.btn-resolve:hover {
+  background-color: #218838;
+}
+
+.btn-accept {
+  background-color: #3f8ff0;
+  color: white;
+}
+.btn-accept:hover {
+  background-color: #2a72cc;
+}
+
+.btn-decline {
+  background-color: #dc3545;
+  color: white;
+}
+.btn-decline:hover {
+  background-color: #c82333;
+}
+
+.btn-secondary {
+  background-color: #4a557e;
+  color: #e0e0e0;
+}
+.btn-secondary:hover {
+  background-color: #3b4668;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+.modal-content.animated {
+  animation: fadeIn 0.3s ease-out;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.modal-header h2 {
+  margin: 0;
+}
+.modal-header i {
+  margin-right: 10px;
+  color: #ffc107;
+}
+.close-btn {
+  background: none;
+  border: none;
+  color: #a0a0a0;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.modal-body p {
+  color: #a0a0a0;
+  margin-bottom: 1rem;
+}
+.case-details {
+  background-color: #2a324b;
+  padding: 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.case-details div {
+  margin-bottom: 0.5rem;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

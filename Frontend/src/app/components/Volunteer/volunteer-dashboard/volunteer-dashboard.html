@@ -1,50 +1,103 @@
 <div class="dashboard-container">
   <h1>Volunteer Dashboard</h1>
 
+  <!-- Live Map for both active and available cases -->
+<div class="map-container card">
+  <h2>Live Case Map</h2>
+  <p *ngIf="allMapCases.length === 0" class="empty-state">No cases to display on the map.</p>
+  
+  <!-- THE FIX: Bind to the new, simple property 'allMapCases' -->
+  <app-case-map *ngIf="allMapCases.length > 0" [cases]="allMapCases"></app-case-map>
+</div>
+
   <!-- Stats Grid -->
   <div class="stats-grid">
-    <div class="stat-card">
-      <h2>{{ resolvedCasesCount }}</h2>
-      <p>Resolved Cases</p>
+    <div class="stat-card card">
+      <div class="stat-number">{{ resolvedCasesCount }}</div>
+      <div class="stat-label">Resolved Cases</div>
     </div>
-    <div class="stat-card">
-      <h2>{{ activeCases.length }}</h2>
-      <p>My Active Cases</p>
+    <div class="stat-card card">
+      <div class="stat-number">{{ activeCases.length }}</div>
+      <div class="stat-label">My Active Cases</div>
     </div>
   </div>
 
-  <!-- Error Message Display -->
-  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
-
-  <!-- My Active Cases -->
+  <!-- My Active Cases List -->
   <div class="case-section">
     <h2>My Active Cases</h2>
     <div *ngIf="activeCases.length > 0; else noActiveCases">
-      <div class="case-card active" *ngFor="let case of activeCases">
-        <h3>{{ case.animal }} - {{ case.caseType }}</h3>
-        <p><strong>Location:</strong> {{ case.address || (case.location.coordinates[1] | number:'1.4-4') + ', ' + (case.location.coordinates[0] | number:'1.4-4') }}</p>
-        <p><strong>Reported:</strong> {{ case.createdAt | date: 'short' }}</p>
-        <button class="resolve-btn" (click)="onResolve(case._id)">Mark as Resolved</button>
+      <div class="case-card card" *ngFor="let case of activeCases">
+        <h3>{{ case.animal }} - <span class="case-type">{{ case.caseType }}</span></h3>
+        <p><strong>Location:</strong> {{ case.address }}</p>
+        <p><strong>Reported:</strong> {{ case.createdAt | date:'medium' }}</p>
+        <button class="btn btn-resolve" (click)="openResolveModal(case)">Mark as Resolved</button>
       </div>
     </div>
-    <ng-template #noActiveCases><p>You have no active cases assigned.</p></ng-template>
+    <ng-template #noActiveCases>
+      <div class="empty-state card">You have no active cases assigned.</div>
+    </ng-template>
   </div>
-  
-  <!-- Available Cases to Accept -->
+
+  <!-- THE FIX: Add the "Available Cases" list back -->
   <div class="case-section">
     <h2>Available Cases</h2>
     <div *ngIf="availableCases.length > 0; else noAvailableCases">
-      <div class="case-card available" *ngFor="let case of availableCases">
-        <h3>{{ case.animal }} - {{ case.caseType }}</h3>
-        <p><strong>Location:</strong> {{ case.address || (case.location.coordinates[1] | number:'1.4-4') + ', ' + (case.location.coordinates[0] | number:'1.4-4') }}</p>
-        <p><strong>Reported:</strong> {{ case.createdAt | date: 'short' }}</p>
-        <div class="actions">
-          <button class="accept-btn" (click)="onAccept(case._id)">Accept</button>
-          <!-- Decline would likely just hide it from the UI for this session -->
-          <button class="decline-btn">Decline</button>
+      <div class="case-card card" *ngFor="let case of availableCases">
+        <h3>{{ case.animal }} - <span class="case-type">{{ case.caseType }}</span></h3>
+        <p><strong>Location:</strong> {{ case.address }}</p>
+        <p><strong>Reported:</strong> {{ case.createdAt | date:'medium' }}</p>
+        <div class="modal-actions">
+           <!-- Note: The "Decline" button here could just remove the item from the local array for this session -->
+          <button class="btn btn-decline" (click)="availableCases.splice(availableCases.indexOf(case), 1)">Decline</button>
+          <button class="btn btn-accept" (click)="onAcceptCase(case._id)">Accept</button>
         </div>
       </div>
     </div>
-    <ng-template #noAvailableCases><p>No new cases are available right now. Check back soon!</p></ng-template>
+    <ng-template #noAvailableCases>
+      <div class="empty-state card">No new cases are available right now. Check back soon!</div>
+    </ng-template>
+  </div>
+
+</div>
+
+<!-- MODALS (Code is the same as before) -->
+<div class="modal-overlay" *ngIf="isNewCaseModalVisible">
+  <div class="modal-content card animated">
+    <div class="modal-header"><h2><i class="fas fa-bell"></i> New Case Reported!</h2></div>
+    <div class="modal-body">
+      <p>An animal needs your help. Please review the details and respond.</p>
+      <div class="case-details">
+        <div><strong>Animal:</strong> {{ newCaseToShow?.animal }}</div>
+        <div><strong>Type:</strong> {{ newCaseToShow?.caseType }}</div>
+        <div><strong>Location:</strong> {{ newCaseToShow?.address }}</div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-decline" (click)="onDeclineFromModal()">Decline</button>
+      <button class="btn btn-accept" (click)="onAcceptCase(newCaseToShow._id)">Accept Case</button>
+    </div>
   </div>
 </div>
+
+
+<!-- RESOLVE CASE MODAL -->
+<div class="modal-overlay" *ngIf="isResolveModalVisible">
+  <div class="modal-content card animated">
+    <div class="modal-header">
+      <h2>Resolve Case: {{ caseToResolve?.animal }}</h2>
+      <button class="close-btn" (click)="isResolveModalVisible = false">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>Upload a clear photo as proof of successful resolution.</p>
+      <app-image-uploader (imageSelected)="onProofImageSelected($event)"></app-image-uploader>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" (click)="isResolveModalVisible = false">Cancel</button>
+      <button class="btn btn-resolve" (click)="onResolveSubmit()" [disabled]="!resolutionProofBase64 || isSubmittingResolution">
+        {{ isSubmittingResolution ? 'Submitting...' : 'Submit Resolution' }}
+      </button>
+    </div>
+  </div>
+</div>```
+
+
