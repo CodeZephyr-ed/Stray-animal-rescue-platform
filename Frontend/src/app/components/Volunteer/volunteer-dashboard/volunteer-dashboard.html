@@ -2,13 +2,13 @@
   <h1>Volunteer Dashboard</h1>
 
   <!-- Live Map for both active and available cases -->
-<div class="map-container card">
-  <h2>Live Case Map</h2>
-  <p *ngIf="allMapCases.length === 0" class="empty-state">No cases to display on the map.</p>
-  
-  <!-- THE FIX: Bind to the new, simple property 'allMapCases' -->
-  <app-case-map *ngIf="allMapCases.length > 0" [cases]="allMapCases"></app-case-map>
-</div>
+  <div class="map-container card">
+    <h2>Live Case Map</h2>
+    <!-- Display a message if there are no cases at all -->
+    <p *ngIf="allMapCases.length === 0" class="empty-state">No cases to display on the map.</p>
+    <!-- We bind the pre-combined 'allMapCases' array to the map -->
+    <app-case-map *ngIf="allMapCases.length > 0" [cases]="allMapCases"></app-case-map>
+  </div>
 
   <!-- Stats Grid -->
   <div class="stats-grid">
@@ -38,18 +38,32 @@
     </ng-template>
   </div>
 
-  <!-- THE FIX: Add the "Available Cases" list back -->
+  <!-- AVAILABLE CASES SECTION (REFINED) -->
   <div class="case-section">
     <h2>Available Cases</h2>
     <div *ngIf="availableCases.length > 0; else noAvailableCases">
+      <!-- Loop through each available case -->
       <div class="case-card card" *ngFor="let case of availableCases">
+        <!-- Standard case details -->
         <h3>{{ case.animal }} - <span class="case-type">{{ case.caseType }}</span></h3>
         <p><strong>Location:</strong> {{ case.address }}</p>
         <p><strong>Reported:</strong> {{ case.createdAt | date:'medium' }}</p>
+
+        <!-- Conditionally rendered map container -->
+        <div class="map-view-container" *ngIf="expandedCaseId === case._id">
+          <app-single-case-map [case]="case"></app-single-case-map>
+        </div>
+
+        <!-- Action buttons row -->
         <div class="modal-actions">
-           <!-- Note: The "Decline" button here could just remove the item from the local array for this session -->
-          <button class="btn btn-decline" (click)="availableCases.splice(availableCases.indexOf(case), 1)">Decline</button>
-          <button class="btn btn-accept" (click)="onAcceptCase(case._id)">Accept</button>
+          <button class="btn btn-secondary" (click)="toggleCaseMap(case._id)">
+            <!-- Dynamically change button text -->
+            <i class="fas fa-map-marker-alt"></i> {{ expandedCaseId === case._id ? 'Hide Map' : 'View on Map' }}
+          </button>
+          <div class="accept-decline-group">
+            <button class="btn btn-decline" (click)="availableCases.splice(availableCases.indexOf(case), 1)">Decline</button>
+            <button class="btn btn-accept" (click)="onAcceptCase(case._id)">Accept</button>
+          </div>
         </div>
       </div>
     </div>
@@ -57,15 +71,23 @@
       <div class="empty-state card">No new cases are available right now. Check back soon!</div>
     </ng-template>
   </div>
-
 </div>
 
-<!-- MODALS (Code is the same as before) -->
+<!-- ======================= -->
+<!-- MODALS (Hidden by default) -->
+<!-- ======================= -->
+
+<!-- NEW CASE NOTIFICATION MODAL -->
 <div class="modal-overlay" *ngIf="isNewCaseModalVisible">
   <div class="modal-content card animated">
-    <div class="modal-header"><h2><i class="fas fa-bell"></i> New Case Reported!</h2></div>
+    <div class="modal-header">
+      <h2><i class="fas fa-bell"></i> New Case Reported!</h2>
+      <button class="close-btn" (click)="onDeclineFromModal()">&times;</button>
+    </div>
     <div class="modal-body">
-      <p>An animal needs your help. Please review the details and respond.</p>
+      <div class="modal-map-container" *ngIf="newCaseToShow">
+        <app-single-case-map [case]="newCaseToShow"></app-single-case-map>
+      </div>
       <div class="case-details">
         <div><strong>Animal:</strong> {{ newCaseToShow?.animal }}</div>
         <div><strong>Type:</strong> {{ newCaseToShow?.caseType }}</div>
@@ -78,7 +100,6 @@
     </div>
   </div>
 </div>
-
 
 <!-- RESOLVE CASE MODAL -->
 <div class="modal-overlay" *ngIf="isResolveModalVisible">
@@ -98,6 +119,4 @@
       </button>
     </div>
   </div>
-</div>```
-
-
+</div>

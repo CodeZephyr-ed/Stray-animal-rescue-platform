@@ -195,3 +195,77 @@ h2 {
   from { opacity: 0; transform: scale(0.95); }
   to { opacity: 1; transform: scale(1); }
 }
+
+/* =================================
+   New Styles for Modal Map
+   ================================= */
+
+.modal-map-container {
+  margin-bottom: 1rem;
+  /* This helps Leaflet calculate its size correctly */
+  height: 250px; 
+}
+
+/* Override some existing modal styles for better layout */
+.modal-body .case-details {
+  margin-top: 1rem;
+}
+
+.modal-header {
+  position: relative; /* Needed for absolute positioning of the close button */
+}
+
+/* Ensure the close button is styled and positioned correctly */
+.close-btn {
+  position: absolute;
+  top: -10px;
+  right: -5px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: #a0a0a0;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.2s ease-in-out;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+}
+
+/* =================================
+   New Styles for Expandable Map
+   ================================= */
+
+/* This container holds the map and provides spacing */
+.map-view-container {
+  margin-top: 1.5rem;
+  /* Add a subtle animation for when the map appears */
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Override for the modal-actions to space out the new button */
+.case-card .modal-actions {
+  display: flex;
+  justify-content: space-between; /* This pushes the button groups to opposite ends */
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.accept-decline-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Make the "View on Map" button slightly less prominent */
+.case-card .btn-secondary {
+  background-color: transparent;
+  border: 1px solid #4a557e;
+  color: #a0a0a0;
+}
+
+.case-card .btn-secondary:hover {
+  background-color: #4a557e;
+  color: #ffffff;
+}
