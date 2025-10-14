@@ -3,21 +3,18 @@ import * as L from 'leaflet';
 
 @Component({
   selector: 'app-map-selector',
-  template: `<div id="map" style="height: 400px; border-radius: 8px;"></div>`,
+  template: `<div id="map" style="height: 400px; border-radius: 8px; width: 100%;"></div>`,
   standalone: true,
 })
 export class MapSelectorComponent implements AfterViewInit {
   @Output() locationSelected = new EventEmitter<{ lat: number, lng: number }>();
-  private map: L.Map | undefined;
+  private map!: L.Map;
   private marker: L.Marker | undefined;
 
-  // Use a custom icon for the marker
-  private customIcon = L.icon({
-    iconUrl: 'marker-icon.png', // Make sure you have a marker icon in your assets
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
+  // THE FIX: Use L.divIcon for the selection marker
+  private selectionIcon = L.divIcon({
+    className: 'selection-marker-icon',
+    iconSize: [16, 16]
   });
 
   ngAfterViewInit(): void {
@@ -27,7 +24,7 @@ export class MapSelectorComponent implements AfterViewInit {
 
   private initMap(): void {
     this.map = L.map('map', {
-      center: [20.5937, 78.9629], // Default center (India)
+      center: [20.5937, 78.9629],
       zoom: 5
     });
 
@@ -35,6 +32,8 @@ export class MapSelectorComponent implements AfterViewInit {
       maxZoom: 18,
       attribution: '© OpenStreetMap contributors'
     }).addTo(this.map);
+
+    setTimeout(() => { this.map.invalidateSize(); }, 0);
 
     this.map.on('click', (e: L.LeafletMouseEvent) => {
       this.updateMarker(e.latlng);
@@ -55,12 +54,12 @@ export class MapSelectorComponent implements AfterViewInit {
     if (this.marker) {
       this.marker.setLatLng(latlng);
     } else {
-      this.marker = L.marker(latlng, { icon: this.customIcon }).addTo(this.map!);
+      // THE FIX: Create the marker using our new divIcon
+      this.marker = L.marker(latlng, { icon: this.selectionIcon }).addTo(this.map!);
     }
-    // Emit the selected coordinates
+    
     if ('lat' in latlng && 'lng' in latlng) {
         this.locationSelected.emit({ lat: latlng.lat, lng: latlng.lng });
     }
   }
 }
-

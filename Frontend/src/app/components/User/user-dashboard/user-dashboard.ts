@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Subscription } from 'rxjs'; // Import Subscription for cleanup
+import { Subscription } from 'rxjs';
 import { CaseService } from '../../../services/case.service';
-import { SocketService } from '../../../services/socket'; // Import the SocketService
+import { SocketService } from '../../../services/socket';// Corrected path if needed
 
 @Component({
   selector: 'app-user-dashboard',
@@ -12,47 +12,42 @@ import { SocketService } from '../../../services/socket'; // Import the SocketSe
   styleUrls: ['./user-dashboard.css']
 })
 export class UserDashboardComponent implements OnInit, OnDestroy {
-  totalCases = 0;
-  ongoingCases = 0;
-  latestOngoingCase: any = null;
+  totalCasesReported = 0;
+  
+  // THE FIX: This is now an array to hold all ongoing cases.
+  ongoingCases: any[] = []; 
 
-  // A property to hold our socket subscription
   private caseUpdateSub: Subscription | undefined;
 
   constructor(
     private caseService: CaseService,
-    private socketService: SocketService // Inject the SocketService
+    private socketService: SocketService
   ) {}
 
   ngOnInit(): void {
-    // 1. Load the initial state of the dashboard
     this.loadDashboardData();
 
-    // 2. Listen for real-time updates to cases
-    // This will fire when a volunteer accepts or resolves one of OUR cases
+    // Listen for real-time updates from the server
     this.caseUpdateSub = this.socketService.listen<any>('caseUpdated').subscribe((updatedCase: any) => {
       console.log('Case update received on user dashboard:', updatedCase);
-      // An update occurred, so we reload all data for this user to get the latest status
+      // When any case status changes, reload all dashboard data
       this.loadDashboardData();
     });
   }
 
   ngOnDestroy(): void {
-    // 3. Unsubscribe when the component is destroyed to prevent memory leaks
+    // Clean up the subscription to prevent memory leaks
     this.caseUpdateSub?.unsubscribe();
   }
 
   loadDashboardData(): void {
     this.caseService.getMyCases().subscribe(cases => {
-      this.totalCases = cases.length;
-      const ongoing = cases.filter(c => c.status !== 'Resolved' && c.status !== 'Closed');
-      this.ongoingCases = ongoing.length;
-      this.latestOngoingCase = null; // Reset before recalculating
-
-      if (ongoing.length > 0) {
-        // Sort by the most recently created date to find the latest case
-        this.latestOngoingCase = ongoing.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0];
-      }
+      this.totalCasesReported = cases.length;
+      
+      // THE FIX: Filter for all ongoing cases and sort them by most recently reported.
+      this.ongoingCases = cases
+        .filter(c => c.status !== 'Resolved' && c.status !== 'Closed')
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     });
   }
 }

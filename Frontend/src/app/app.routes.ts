@@ -15,6 +15,9 @@ import { VolunteerHistoryComponent } from './components/Volunteer/volunteer-hist
 import { AdminManagementComponent } from './components/Admin/admin-management/admin-management';
 import { AdminLayout } from './components/Admin/admin-layout/admin-layout';
 
+import { ProfileComponent } from './components/shared/profile/profile'; // <-- Import the new component
+
+
 import { FacilityManagementComponent } from './components/Admin/facility-management/facility-management';
 
 export const routes: Routes = [
@@ -33,6 +36,7 @@ export const routes: Routes = [
             { path: 'dashboard', component: AdminDashboardComponent },
             { path: 'manage-cases', component: AdminManagementComponent },
             { path: 'manage-facilities', component: FacilityManagementComponent },
+            { path: 'profile', component: ProfileComponent },
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
         ]
     },
@@ -43,6 +47,7 @@ export const routes: Routes = [
         children: [
             { path: 'dashboard', component: VolunteerDashboardComponent },
             { path: 'history', component: VolunteerHistoryComponent },
+            { path: 'profile', component: ProfileComponent },
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
         ]
     },
@@ -54,6 +59,7 @@ export const routes: Routes = [
             { path: 'dashboard', component: UserDashboardComponent },
             { path: 'report-case', component: ReportCaseComponent },
             { path: 'history', component: HistoryComponent },
+            { path: 'profile', component: ProfileComponent },
             // Redirect /user to /user/dashboard by default
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
         ]

@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PawRescue - Saving Lives, One Paw at a Time</title>
+    <title>StrayRescue - Saving Lives, One Paw at a Time</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
     <header class="main-header">
         <div class="container">
             <nav class="main-nav">
                 <a href="#" class="logo">
-                    <span>PawRescue</span>
+                    <span>StrayRescue</span>
                 </a>
                 <div class="nav-actions">
                     <div class="dropdown">
@@ -42,29 +41,27 @@
                     <p>Connect with compassionate volunteers and dedicated admins to rescue, care for, and find homes for stray animals in your community.</p>
                     <div class="hero-buttons">            
                         <a [routerLink]="['/register', selectedRole]" class="btn btn-primary">{{ getRoleContent().buttonText }} <i class="fas fa-arrow-right"></i></a>
-
-                        <!-- UPDATED: This button now navigates to the sign-in page with the selected role -->
                         <a [routerLink]="['/signin', selectedRole]" class="btn btn-secondary">{{ getRoleContent().signInText }}</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <p class="stat-number">1,500+</p>
+                            <p class="stat-label">Animals Rescued</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-number">300+</p>
+                            <p class="stat-label">Active Volunteers</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-number">50+</p>
+                            <p class="stat-label">Partner Shelters</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-number">24/7</p>
+                            <p class="stat-label">Emergency Support</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <p class="stat-number">1,500+</p>
-                        <p class="stat-label">Animals Rescued</p>
-                    </div>
-                    <div class="stat-item">
-                        <p class="stat-number">300+</p>
-                        <p class="stat-label">Active Volunteers</p>
-                    </div>
-                    <div class="stat-item">
-                        <p class="stat-number">50+</p>
-                        <p class="stat-label">Partner Shelters</p>
-                    </div>
-                    <div class="stat-item">
-                        <p class="stat-number">24/7</p>
-                        <p class="stat-label">Emergency Support</p>
-                    </div>
-                </div>
-            </div>
             </div>
         </section>
 
@@ -100,7 +97,7 @@
                         </ul>
                     </div>
                     <div *ngIf="selectedRole === 'user'" class="card">
-                        <div class="card-icon">
+                        <div class="card-icon volunteer-icon">
                             <i class="fas fa-paw"></i>
                         </div>
                         <h3>For Users</h3>
@@ -117,9 +114,9 @@
 
         <section class="about-section">
             <div class="container">
-                <h2>About PawRescue</h2>
+                <h2>About StrayRescue</h2>
                 <p class="section-subtitle">
-                    PawRescue is a comprehensive, real-time platform designed to streamline the animal rescue process. Our main features include instant reporting of animals in distress via a mobile-friendly interface, efficient coordination of volunteers based on location and availability, and transparent tracking of each rescue case from report to resolution. We empower communities to act quickly and effectively, ensuring that every animal gets the chance for a safe and loving home.
+                    StrayRescue is a comprehensive, real-time platform designed to streamline the animal rescue process. Our main features include instant reporting of animals in distress via a mobile-friendly interface, efficient coordination of volunteers based on location and availability, and transparent tracking of each rescue case from report to resolution. We empower communities to act quickly and effectively, ensuring that every animal gets the chance for a safe and loving home.
                 </p>
             </div>
         </section>
@@ -171,11 +168,9 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 PawRescue. All Rights Reserved.</p>
+                <p>&copy; 2025 StrayRescue. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

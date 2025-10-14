@@ -19,7 +19,7 @@
           <strong>Initially Reported:</strong> {{ case.createdAt | date: 'medium' }}
         </p>
         <p>
-          <strong>Location:</strong> {{ case.location }}
+          <strong>Location:</strong> {{ case.address }}
         </p>
         <a [href]="case.resolutionProofUrl" target="_blank" class="proof-link">View Full Proof</a>
       </div>
