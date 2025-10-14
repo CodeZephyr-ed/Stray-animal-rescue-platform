@@ -30,22 +30,30 @@ export class AdminDashboardComponent implements OnInit {
   public statusChartData: ChartConfiguration['data'] = { labels: [], datasets: [] };
   public volunteerChartData: ChartConfiguration['data'] = { labels: [], datasets: [] };
   
+  // THE FIX: New, theme-aware chart options
   public chartOptions: ChartConfiguration['options'] = {
     responsive: true,
+    maintainAspectRatio: false, // Allows for better sizing in flex/grid layouts
     plugins: {
       legend: {
         position: 'top',
-        labels: { color: '#e0e0e0' }
+        labels: {
+          color: '#2c5f7c', // Dark text for legend
+          font: {
+            family: "'Poppins', sans-serif",
+            size: 14
+          }
+        }
       }
     },
     scales: {
       x: {
-        ticks: { color: '#c0c0c0' },
-        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+        ticks: { color: '#5a7c8f' }, // Muted text for axis labels
+        grid: { color: 'rgba(130, 205, 224, 0.2)' } // Light, theme-colored grid lines
       },
       y: {
-        ticks: { color: '#c0c0c0' },
-        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+        ticks: { color: '#5a7c8f' },
+        grid: { color: 'rgba(130, 205, 224, 0.2)' }
       }
     }
   };
@@ -75,9 +83,10 @@ export class AdminDashboardComponent implements OnInit {
       labels: this.analyticsData.statsByStatus.map((s: any) => s._id),
       datasets: [{
         data: this.analyticsData.statsByStatus.map((s: any) => s.count),
-        backgroundColor: ['#3f8ff0', '#28a745', '#ffc107', '#dc3545', '#6c757d'],
-        hoverBackgroundColor: ['#2a72cc', '#218838', '#e0a800', '#c82333', '#5a6268'],
-        borderColor: '#1c233a' // Add a border to make slices distinct
+        backgroundColor: ['#82cde0', '#28a745', '#ffc107', '#aec8d8', '#cac9d0'],
+        hoverBackgroundColor: ['#95c9de', '#34c759', '#ffd24d', '#c1d7e3', '#dde2e5'],
+        borderColor: '#ffffff', // Add a white border for a clean look
+        borderWidth: 2
       }]
     };
 
@@ -87,8 +96,8 @@ export class AdminDashboardComponent implements OnInit {
       datasets: [{
         data: this.analyticsData.volunteerPerformance.map((v: any) => v.resolvedCount),
         label: 'Resolved Cases',
-        backgroundColor: '#5a67d8',
-        hoverBackgroundColor: '#4a55b8',
+        backgroundColor: '#95c9de',
+        hoverBackgroundColor: '#95c9de',
         borderRadius: 4
       }]
     };
