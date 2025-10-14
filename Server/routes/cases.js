@@ -1,27 +1,33 @@
 const express = require('express');
 const router = express.Router();
 const auth = require('../middleware/auth');
-const checkRole = require('../middleware/role'); // CORRECT: Import the function directly without curly braces
+const checkRole = require('../middleware/role');
 
+// THE FIX: Add 'getAllCases' and 'getAnalytics' to the import list.
 const {
     reportCase,
     getMyCases,
     getAvailableCases,
     getVolunteerCases,
     acceptCase,
-    resolveCase
+    resolveCase,
+    getAllCases,
+    getAnalytics
 } = require('../controllers/caseController');
 
 // --- User Routes ---
-// checkRole is now correctly used as a function here
 router.post('/report', auth, checkRole('user'), reportCase);
 router.get('/my-cases', auth, checkRole('user'), getMyCases);
 
 // --- Volunteer Routes ---
-// The use of checkRole here is also correct
 router.get('/available', [auth, checkRole('volunteer')], getAvailableCases);
 router.get('/my-assigned', [auth, checkRole('volunteer')], getVolunteerCases);
 router.patch('/:id/accept', [auth, checkRole('volunteer')], acceptCase);
 router.patch('/:id/resolve', [auth, checkRole('volunteer')], resolveCase);
+
+// --- Admin Routes ---
+// These lines will now work because the functions have been imported correctly.
+router.get('/all', [auth, checkRole('admin')], getAllCases);
+router.get('/analytics', [auth, checkRole('admin')], getAnalytics);
 
 module.exports = router;

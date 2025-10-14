@@ -43,4 +43,15 @@ export class CaseService {
       const body = { resolutionProofUrl: proofUrl };
       return this.http.patch(`${this.apiUrl}/${caseId}/resolve`, body, { headers: this.createAuthHeaders() });
   }
+
+
+
+  // --- Admin Methods ---
+  getAllCases(): Observable<any[]> {
+      return this.http.get<any[]>(`${this.apiUrl}/all`, { headers: this.createAuthHeaders() });
+  }
+
+  getAnalytics(): Observable<any> {
+      return this.http.get<any>(`${this.apiUrl}/analytics`, { headers: this.createAuthHeaders() });
+  }
 }

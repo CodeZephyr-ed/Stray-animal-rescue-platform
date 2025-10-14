@@ -1,0 +1,85 @@
+.dashboard-container {
+  color: #e0e0e0;
+}
+
+.dashboard-container h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #ffffff;
+}
+
+/* Base card style for dashboard elements */
+.card {
+  background-color: #1c233a;
+  border: 1px solid #2a324b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+/* Grid layout for the analytics cards */
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Two columns of equal width */
+  grid-template-rows: auto;
+  gap: 1.5rem;
+}
+
+.map-card {
+  /* The map card can span the full width if needed, or stay in one column */
+   grid-column: 1 / 2; /* Take up one column */
+}
+
+.chart-card {
+  /* The pie chart card */
+  grid-column: 2 / 3; /* Take up the second column */
+}
+
+.chart-card-full {
+  /* The bar chart card spans both columns */
+  grid-column: 1 / -1; 
+}
+
+/* Ensure the chart canvas is responsive within its container */
+canvas {
+  max-height: 400px;
+  width: 100% !important;
+}
+
+/* ... (existing styles) */
+
+/* NEW: Update the grid layout to be more flexible */
+.grid-layout {
+  display: grid;
+  /* Create 2 columns of equal, flexible width */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* Make full-width cards span both columns */
+.map-card-full,
+.chart-card-full {
+  grid-column: 1 / -1;
+}
+
+/* New styles for the stat card */
+.stat-card {
+  text-align: center;
+}
+.stat-card h2 {
+    font-size: 1.1rem;
+    color: #a0a0a0;
+}
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #5a67d8;
+    margin-top: 1rem;
+}
