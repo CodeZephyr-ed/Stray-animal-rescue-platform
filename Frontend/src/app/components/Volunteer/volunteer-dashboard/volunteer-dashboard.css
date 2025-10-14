@@ -269,3 +269,51 @@ h2 {
   background-color: #4a557e;
   color: #ffffff;
 }
+
+/* =================================
+   New Styles for Image Viewer Modal
+   ================================= */
+.image-viewer {
+  max-width: 80vw; /* Use viewport width for larger images */
+  width: auto;
+  padding: 1rem;
+}
+
+.image-viewer .modal-body {
+  padding: 0;
+  max-height: 80vh; /* Use viewport height */
+  overflow: hidden;
+}
+
+.case-image-full {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain; /* Ensure the whole image is visible */
+  border-radius: 8px;
+}
+
+/* =================================
+   Adjustments for Action Buttons
+   ================================= */
+
+/* Override for the modal-actions to space out the new button */
+.case-card .modal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Group some buttons together */
+.case-card .modal-actions .btn-secondary,
+.case-card .modal-actions .btn-resolve {
+    flex-grow: 1; /* Allow these buttons to grow */
+}
+
+/* Add icons to buttons */
+.btn i {
+    margin-right: 8px;
+}

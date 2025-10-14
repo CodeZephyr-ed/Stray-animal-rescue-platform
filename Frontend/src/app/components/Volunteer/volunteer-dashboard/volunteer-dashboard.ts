@@ -16,13 +16,10 @@ import { SingleCaseMapComponent } from '../../shared/single-case-map/single-case
   styleUrls: ['./volunteer-dashboard.css']
 })
 export class VolunteerDashboardComponent implements OnInit, OnDestroy {
-  // Data for the main dashboard
   resolvedCasesCount = 0;
   activeCases: any[] = [];
   availableCases: any[] = [];
   allMapCases: any[] = [];
-  
-  // THE FIX: A new property to track which case's map is currently visible
   expandedCaseId: string | null = null;
 
   // State for modals
@@ -32,6 +29,11 @@ export class VolunteerDashboardComponent implements OnInit, OnDestroy {
   caseToResolve: any = null;
   resolutionProofBase64: string | null = null;
   isSubmittingResolution = false;
+
+  // THE FIX: New properties to manage the image viewer modal
+  isImageViewerVisible = false;
+  imageToShow: string | null = null;
+  imageCaseDetails: string | null = null;
 
   // General state
   errorMessage: string | null = null;
@@ -150,5 +152,21 @@ export class VolunteerDashboardComponent implements OnInit, OnDestroy {
         this.errorMessage = err.error.message || 'Failed to resolve case.';
       }
     });
+  }
+
+  // THE FIX: New method to open the image viewer modal
+  openImageViewer(caseItem: any): void {
+    if (caseItem && caseItem.imageBase64) {
+      this.imageToShow = caseItem.imageBase64;
+      this.imageCaseDetails = `${caseItem.animal} - ${caseItem.caseType}`;
+      this.isImageViewerVisible = true;
+    }
+  }
+
+  // THE FIX: Method to close the image viewer
+  closeImageViewer(): void {
+    this.isImageViewerVisible = false;
+    this.imageToShow = null;
+    this.imageCaseDetails = null;
   }
 }

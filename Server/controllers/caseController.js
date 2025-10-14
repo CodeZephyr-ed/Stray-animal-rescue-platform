@@ -142,3 +142,86 @@ exports.resolveCase = async (req, res) => {
         res.status(500).send('Server Error');
     }
 };
+// ... (keep all existing controller functions)
+
+// @desc    Get ALL cases (for admin management)
+// @route   GET /api/cases/all
+exports.getAllCases = async (req, res) => {
+    try {
+        // Populate 'reportedBy' and 'assignedTo' to get user names instead of just IDs
+        const cases = await Case.find({})
+            .populate('reportedBy', 'fullName email') // Get name and email of the reporter
+            .populate('assignedTo', 'fullName email') // Get name and email of the volunteer
+            .sort({ createdAt: -1 });
+        res.status(200).json(cases);
+    } catch (err) {
+        console.error("--- ERROR IN getAllCases ---", err);
+        res.status(500).send('Server Error');
+    }
+};
+
+// @desc    Get aggregated analytics data
+// @route   GET /api/cases/analytics
+exports.getAnalytics = async (req, res) => {
+    try {
+        // 1. Hotspot Data: Group cases by address and count them
+        const hotspots = await Case.aggregate([
+            { $group: { _id: "$address", count: { $sum: 1 }, coords: { $first: "$location.coordinates" } } },
+            { $sort: { count: -1 } },
+            { $limit: 20 } // Get top 20 hotspots
+        ]);
+
+        // 2. Rescue Statistics: Count cases by status
+        const statsByStatus = await Case.aggregate([
+            { $group: { _id: "$status", count: { $sum: 1 } } }
+        ]);
+
+        // 3. Volunteer Efficiency: Count resolved cases per volunteer
+        const volunteerPerformance = await Case.aggregate([
+            { $match: { status: 'Resolved', assignedTo: { $ne: null } } },
+            { $group: { _id: "$assignedTo", resolvedCount: { $sum: 1 } } },
+            { $sort: { resolvedCount: -1 } },
+            { $lookup: { from: 'users', localField: '_id', foreignField: '_id', as: 'volunteerInfo' } },
+            { $unwind: "$volunteerInfo" },
+            { $project: { _id: 0, volunteerId: "$_id", volunteerName: "$volunteerInfo.fullName", resolvedCount: 1 } }
+        ]);
+
+
+
+        // 4. MODIFIED: Calculate Average Resolution Time
+        const avgResolutionTime = await Case.aggregate([
+            // Stage 1: Filter for resolved cases. We no longer need to check if resolvedAt exists here.
+            { $match: { 
+                status: 'Resolved'
+            }},
+            // Stage 2: Calculate the duration.
+            // THE FIX: Use the $ifNull operator. It says: "try to use '$resolvedAt', 
+            // but if it's null or missing, use '$updatedAt' instead."
+            { $project: {
+                resolutionDuration: { 
+                    $subtract: [
+                        { $ifNull: ["$resolvedAt", "$updatedAt"] }, 
+                        "$createdAt"
+                    ] 
+                }
+            }},
+            // Stage 3: Calculate the average
+            { $group: {
+                _id: null,
+                averageTime: { $avg: "$resolutionDuration" }
+            }}
+        ]);
+
+        const averageTimeInMs = avgResolutionTime.length > 0 ? avgResolutionTime[0].averageTime : 0;
+
+        res.status(200).json({
+            hotspots,
+            statsByStatus,
+            volunteerPerformance,
+            averageResolutionTime: averageTimeInMs
+        });
+    } catch (err) {
+        console.error("--- ERROR IN getAnalytics ---", err);
+        res.status(500).send('Server Error');
+    }
+};

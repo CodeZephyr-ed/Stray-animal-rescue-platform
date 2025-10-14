@@ -23,6 +23,7 @@
   </div>
 
   <!-- My Active Cases List -->
+ <!-- MY ACTIVE CASES LIST (UPDATED) -->
   <div class="case-section">
     <h2>My Active Cases</h2>
     <div *ngIf="activeCases.length > 0; else noActiveCases">
@@ -30,7 +31,21 @@
         <h3>{{ case.animal }} - <span class="case-type">{{ case.caseType }}</span></h3>
         <p><strong>Location:</strong> {{ case.address }}</p>
         <p><strong>Reported:</strong> {{ case.createdAt | date:'medium' }}</p>
-        <button class="btn btn-resolve" (click)="openResolveModal(case)">Mark as Resolved</button>
+
+        <div class="map-view-container" *ngIf="expandedCaseId === case._id">
+          <app-single-case-map [case]="case"></app-single-case-map>
+        </div>
+
+        <div class="modal-actions">
+          <!-- THE FIX: New "View Image" button -->
+          <button class="btn btn-secondary" (click)="openImageViewer(case)">
+            <i class="fas fa-image"></i> View Image
+          </button>
+          <button class="btn btn-secondary" (click)="toggleCaseMap(case._id)">
+            <i class="fas fa-map-marker-alt"></i> {{ expandedCaseId === case._id ? 'Hide Map' : 'View on Map' }}
+          </button>
+          <button class="btn btn-resolve" (click)="openResolveModal(case)">Mark as Resolved</button>
+        </div>
       </div>
     </div>
     <ng-template #noActiveCases>
@@ -38,26 +53,25 @@
     </ng-template>
   </div>
 
-  <!-- AVAILABLE CASES SECTION (REFINED) -->
+  <!-- AVAILABLE CASES SECTION (UPDATED) -->
   <div class="case-section">
     <h2>Available Cases</h2>
     <div *ngIf="availableCases.length > 0; else noAvailableCases">
-      <!-- Loop through each available case -->
       <div class="case-card card" *ngFor="let case of availableCases">
-        <!-- Standard case details -->
         <h3>{{ case.animal }} - <span class="case-type">{{ case.caseType }}</span></h3>
         <p><strong>Location:</strong> {{ case.address }}</p>
         <p><strong>Reported:</strong> {{ case.createdAt | date:'medium' }}</p>
 
-        <!-- Conditionally rendered map container -->
         <div class="map-view-container" *ngIf="expandedCaseId === case._id">
           <app-single-case-map [case]="case"></app-single-case-map>
         </div>
 
-        <!-- Action buttons row -->
         <div class="modal-actions">
+          <!-- THE FIX: New "View Image" button -->
+          <button class="btn btn-secondary" (click)="openImageViewer(case)">
+            <i class="fas fa-image"></i> View Image
+          </button>
           <button class="btn btn-secondary" (click)="toggleCaseMap(case._id)">
-            <!-- Dynamically change button text -->
             <i class="fas fa-map-marker-alt"></i> {{ expandedCaseId === case._id ? 'Hide Map' : 'View on Map' }}
           </button>
           <div class="accept-decline-group">
@@ -72,6 +86,7 @@
     </ng-template>
   </div>
 </div>
+
 
 <!-- ======================= -->
 <!-- MODALS (Hidden by default) -->
@@ -117,6 +132,18 @@
       <button class="btn btn-resolve" (click)="onResolveSubmit()" [disabled]="!resolutionProofBase64 || isSubmittingResolution">
         {{ isSubmittingResolution ? 'Submitting...' : 'Submit Resolution' }}
       </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isImageViewerVisible" (click)="closeImageViewer()">
+  <div class="modal-content image-viewer card animated" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ imageCaseDetails }}</h2>
+      <button class="close-btn" (click)="closeImageViewer()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <img [src]="imageToShow" alt="Case Image" class="case-image-full">
     </div>
   </div>
 </div>
