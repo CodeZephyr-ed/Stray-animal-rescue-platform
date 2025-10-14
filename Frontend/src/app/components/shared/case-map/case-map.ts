@@ -4,17 +4,6 @@ import * as L from 'leaflet';
 import 'leaflet-routing-machine';
 import { FacilityService } from '../../../services/facility';
 
-// Icon fix code (no changes here)
-const iconRetinaUrl = 'assets/marker-icon-2x.png';
-const iconUrl = 'assets/marker-icon.png';
-const shadowUrl = 'assets/marker-shadow.png';
-const iconDefault = L.icon({
-  iconRetinaUrl, iconUrl, shadowUrl,
-  iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
-});
-L.Marker.prototype.options.icon = iconDefault;
-
-
 @Component({
   selector: 'app-case-map',
   standalone: true,
@@ -30,17 +19,39 @@ export class CaseMapComponent implements OnInit, AfterViewInit, OnChanges {
   private facilities: any[] = [];
   private routingControl: L.Routing.Control | null = null;
 
-  // Icon definitions (no changes here)
-  private caseIcon = L.icon({ iconUrl: 'assets/marker-icon-red.png', shadowUrl: 'assets/marker-shadow.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41] });
-  private volunteerIcon = L.icon({ iconUrl: 'assets/marker-icon-blue.png', shadowUrl: 'assets/marker-shadow.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41] });
-  private facilityIcon = L.icon({ iconUrl: 'assets/marker-icon-green.png', shadowUrl: 'assets/marker-shadow.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41] });
+  // THE FIX: Define markers using L.divIcon and our new CSS classes
+  private commonIconOptions = {
+    iconSize: [16, 16] as L.PointExpression,
+    className: '' // Base class, will be overridden
+  };
+
+  private caseIcon = L.divIcon({ ...this.commonIconOptions, className: 'case-marker-icon' });
+  private volunteerIcon = L.divIcon({ ...this.commonIconOptions, className: 'volunteer-marker-icon' });
+  private facilityIcon = L.divIcon({ ...this.commonIconOptions, className: 'facility-marker-icon' });
 
   constructor(private facilityService: FacilityService) {}
 
-  // --- Component Lifecycle Hooks and Initial Setup (no changes) ---
-  ngOnInit(): void { this.facilityService.getFacilities().subscribe(data => { this.facilities = data; if (this.map) { this.addFacilityMarkers(); } }); }
-  ngAfterViewInit(): void { this.initMap(); this.updateCaseMarkers(); this.trackVolunteerLocation(); this.addFacilityMarkers(); }
-  ngOnChanges(changes: SimpleChanges): void { if (changes['cases'] && this.map) { this.updateCaseMarkers(); } }
+  ngOnInit(): void {
+    this.facilityService.getFacilities().subscribe(data => {
+      this.facilities = data;
+      if (this.map) {
+        this.addFacilityMarkers();
+      }
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.initMap();
+    this.updateCaseMarkers();
+    this.trackVolunteerLocation();
+    this.addFacilityMarkers();
+  }
+  
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['cases'] && this.map) {
+      this.updateCaseMarkers();
+    }
+  }
   private initMap(): void { this.map = L.map('volunteer-map', { center: [20.5937, 78.9629], zoom: 5 }); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(this.map); this.caseMarkersLayer.addTo(this.map); setTimeout(() => this.map.invalidateSize(), 0); }
   private addFacilityMarkers(): void { if (!this.map || this.facilities.length === 0) return; this.facilities.forEach(facility => { const [lng, lat] = facility.location.coordinates; L.marker([lat, lng], { icon: this.facilityIcon }).addTo(this.map).bindPopup(`<b>${facility.name}</b><br>${facility.type}`); }); }
   private updateCaseMarkers(): void { this.caseMarkersLayer.clearLayers(); this.cases.forEach(caseItem => { if (caseItem.location && caseItem.location.coordinates) { const [lng, lat] = caseItem.location.coordinates; const marker = L.marker([lat, lng], { icon: this.caseIcon }).bindPopup(`<b>${caseItem.animal} - ${caseItem.caseType}</b><br>Click to find nearest vet`).on('click', () => { this.calculateShortestPath(caseItem); }); this.caseMarkersLayer.addLayer(marker); } }); }

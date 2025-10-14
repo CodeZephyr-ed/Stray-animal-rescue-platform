@@ -50,6 +50,9 @@ app.use((req, res, next) => {
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/cases', require('./routes/cases'));
 app.use('/api/facilities', require('./routes/facilities'));
+app.use('/api/user', require('./routes/user')); 
+
+
 // --- Socket.IO Connection Logic ---
 io.on('connection', (socket) => {
   console.log('A user connected with socket ID:', socket.id);

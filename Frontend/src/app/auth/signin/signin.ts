@@ -43,7 +43,7 @@ export class SigninComponent implements OnInit {
     },
     user: {
       title: 'Welcome Back',
-      subtitle: 'Sign in to your PawRescue account',
+      subtitle: 'Sign in to your StrayRescue account',
       buttonText: 'Sign In as User',
       roleText: 'User'
     }
