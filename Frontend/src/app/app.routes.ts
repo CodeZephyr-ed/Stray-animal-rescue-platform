@@ -15,6 +15,8 @@ import { VolunteerHistoryComponent } from './components/Volunteer/volunteer-hist
 import { AdminManagementComponent } from './components/Admin/admin-management/admin-management';
 import { AdminLayout } from './components/Admin/admin-layout/admin-layout';
 
+import { FacilityManagementComponent } from './components/Admin/facility-management/facility-management';
+
 export const routes: Routes = [
     // Your existing routes
     { path: 'landing', component: Landing },
@@ -30,6 +32,7 @@ export const routes: Routes = [
         children: [
             { path: 'dashboard', component: AdminDashboardComponent },
             { path: 'manage-cases', component: AdminManagementComponent },
+            { path: 'manage-facilities', component: FacilityManagementComponent },
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
         ]
     },

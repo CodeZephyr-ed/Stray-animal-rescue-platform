@@ -2,8 +2,8 @@ import { Component, Input, AfterViewInit, OnChanges, SimpleChanges } from '@angu
 import * as L from 'leaflet';
 
 // Re-using the icon fix for default marker paths
-const iconRetinaUrl = 'assets/marker-icon-2x.png';
-const iconUrl = 'assets/marker-icon-red.png'; // Use the red icon for cases
+const iconRetinaUrl = 'marker-icon-2x.png';
+const iconUrl = 'marker-icon.png'; // Use the red icon for cases
 const shadowUrl = 'assets/marker-shadow.png';
 const iconDefault = L.icon({
   iconRetinaUrl, iconUrl, shadowUrl,
